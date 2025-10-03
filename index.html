@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatoría Parque Explora - Camilla Rojas Sosa</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #ff4444;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Hero Section - Estilo isladjan */
+        .hero {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--background);
+            z-index: 10;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0 2rem;
+        }
+
+        .hero.hidden {
+            transform: translateY(-100%);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ff4444 0%, #ff6666 50%, #ff8888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            transform: translateY(100px);
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+        }
+
+        .hero-info {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Arrow Down */
+        .arrow-down {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeIn 1s ease 1s forwards;
+            transition: transform 0.3s ease;
+        }
+
+        .arrow-down:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .arrow-down::before,
+        .arrow-down::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 25px;
+            background: var(--accent);
+            top: 0;
+        }
+
+        .arrow-down::before {
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            transform-origin: bottom;
+        }
+
+        .arrow-down::after {
+            right: 50%;
+            transform: translateX(50%) rotate(-45deg);
+            transform-origin: bottom;
+        }
+
+        .arrow-down-animate {
+            animation: arrowBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes arrowBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Horizontal Scroll Container */
+        .horizontal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 5;
+        }
+
+        /* Sections - Estilo isladjan */
+        .section {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 5vw;
+            overflow-y: auto;
+        }
+
+        .section-inner {
+            max-width: 1400px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section.active .section-inner {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-number {
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+            margin-bottom: 3rem;
+        }
+
+        .section-tagline {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-bottom: 3rem;
+        }
+
+        /* Botones de navegación - Estilo isladjan */
+        .section-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .section-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .section-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .section-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-button:hover::before {
+            left: 100%;
+        }
+
+        /* Modal de información */
+        .info-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .info-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--background);
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.5s ease;
+        }
+
+        .info-modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal-close::before,
+        .modal-close::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: var(--text-primary);
+        }
+
+        .modal-close::before {
+            transform: rotate(45deg);
+        }
+
+        .modal-close::after {
+            transform: rotate(-45deg);
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .modal-text {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .modal-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Minijuegos */
+        .game-container {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .game-instructions {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Juego de Ondas */
+        .wave-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .wave-container {
+            width: 400px;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wave-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .wave-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Juego de Ecosistemas */
+        .ecosystem-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .riddle-container {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .animal-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .animal-option {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .animal-option:hover {
+            border-color: #ffee00;
+            transform: translateY(-5px);
+        }
+
+        .animal-option.selected {
+            border-color: #ffee00;
+            background: rgba(255, 238, 0, 0.1);
+        }
+
+        .level-info {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Juego de Acuario */
+        .aquarium-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .aquarium-container {
+            width: 400px;
+            height: 250px;
+            background: linear-gradient(to bottom, #001a33, #003366);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            margin: 1rem 0;
+            border: 2px solid rgba(0, 170, 255, 0.3);
+        }
+
+        .fish-sticker {
+            position: absolute;
+            font-size: 3rem;
+            user-select: none;
+            animation: swim 8s infinite linear;
+        }
+
+        @keyframes swim {
+            0% { 
+                transform: translateX(-50px) rotateY(0deg); 
+            }
+            49% { 
+                transform: translateX(450px) rotateY(0deg); 
+            }
+            50% { 
+                transform: translateX(450px) rotateY(180deg); 
+            }
+            100% { 
+                transform: translateX(-50px) rotateY(180deg); 
+            }
+        }
+
+        /* Juego de Vivario */
+        .vivarium-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .animal-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .animal-image {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .animal-info {
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .animal-features {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .sound-button {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid rgba(0, 255, 0, 0.4);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .sound-button:hover {
+            background: rgba(0, 255, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Juego de Música */
+        .music-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .instrument-explorer {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .instrument {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .instrument:hover {
+            background: rgba(204, 0, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .piano-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .piano {
+            display: flex;
+            gap: 2px;
+            margin: 1rem 0;
+        }
+
+        .piano-key {
+            width: 40px;
+            height: 120px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 0 0 4px 4px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .piano-key.black {
+            width: 28px;
+            height: 80px;
+            background: #333;
+            margin-left: -14px;
+            margin-right: -14px;
+            z-index: 2;
+            color: white;
+        }
+
+        .piano-key:hover {
+            background: #f0f0f0;
+        }
+
+        .piano-key.black:hover {
+            background: #555;
+        }
+
+        .piano-key.active {
+            background: #ffcc00;
+        }
+
+        .piano-key.black.active {
+            background: #ffaa00;
+        }
+
+        /* Nuevos juegos - Batería y Guitarra */
+        .drum-game, .guitar-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .drum-kit {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .drum-pad {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+
+        .drum-pad:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .drum-pad.active {
+            background: #ffcc00;
+            transform: scale(0.95);
+        }
+
+        .guitar-fretboard {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .guitar-string {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .guitar-fret {
+            width: 60px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+
+        .guitar-fret:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .guitar-fret.active {
+            background: #ff4444;
+            transform: scale(0.95);
+        }
+
+        .game-button {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .game-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .game-feedback {
+            font-size: 1.1rem;
+            text-align: center;
+            min-height: 30px;
+            margin: 1rem 0;
+        }
+
+        /* Color schemes for each section */
+        .intro-section {
+            background: var(--background);
+        }
+
+        .intro-section .section-title {
+            background: linear-gradient(135deg, #ff8800 0%, #ffaa00 50%, #ffcc00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .intro-section .section-number,
+        .intro-section .section-tagline {
+            color: #ffaa00;
+        }
+
+        .desarrollo-section {
+            background: var(--background);
+        }
+
+        .desarrollo-section .section-title {
+            background: linear-gradient(135deg, #ff0000 0%, #ff3333 50%, #ff6666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .desarrollo-section .section-number,
+        .desarrollo-section .section-tagline {
+            color: #ff4444;
+        }
+
+        .fisica-section {
+            background: var(--background);
+        }
+
+        .fisica-section .section-title {
+            background: linear-gradient(135deg, #888888 0%, #aaaaaa 50%, #cccccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .fisica-section .section-number,
+        .fisica-section .section-tagline {
+            color: #999999;
+        }
+
+        .ecosistemas-section {
+            background: var(--background);
+        }
+
+        .ecosistemas-section .section-title {
+            background: linear-gradient(135deg, #ffdd00 0%, #ffee00 50%, #ffff00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .ecosistemas-section .section-number,
+        .ecosistemas-section .section-tagline {
+            color: #ffee00;
+        }
+
+        .acuario-section {
+            background: var(--background);
+        }
+
+        .acuario-section .section-title {
+            background: linear-gradient(135deg, #0088ff 0%, #00aaff 50%, #00ccff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .acuario-section .section-number,
+        .acuario-section .section-tagline {
+            color: #00aaff;
+        }
+
+        .vivario-section {
+            background: var(--background);
+        }
+
+        .vivario-section .section-title {
+            background: linear-gradient(135deg, #00ff00 0%, #33ff33 50%, #66ff66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .vivario-section .section-number,
+        .vivario-section .section-tagline {
+            color: #33ff33;
+        }
+
+        .musica-section {
+            background: var(--background);
+        }
+
+        .musica-section .section-title {
+            background: linear-gradient(135deg, #aa00ff 0%, #cc00ff 50%, #ee00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .musica-section .section-number,
+        .musica-section .section-tagline {
+            color: #cc00ff;
+        }
+
+        .salida-section {
+            background: var(--background);
+        }
+
+        .salida-section .section-title {
+            background: linear-gradient(135deg, #ff8800 0%, #ffaa00 50%, #ffcc00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .salida-section .section-number,
+        .salida-section .section-tagline {
+            color: #ffaa00;
+        }
+
+        .analisis-section {
+            background: var(--background);
+        }
+
+        .analisis-section .section-title {
+            background: linear-gradient(135deg, #ffaa00 0%, #ffcc00 50%, #ffdd00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .analisis-section .section-number,
+        .analisis-section .section-tagline {
+            color: #ffcc00;
+        }
+
+        .conclusion-section {
+            background: var(--background);
+        }
+
+        .conclusion-section .section-title {
+            background: linear-gradient(135deg, #ff0000 0%, #ff3333 50%, #ff6666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .conclusion-section .section-number,
+        .conclusion-section .section-tagline {
+            color: #ff4444;
+        }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .nav-arrow.visible {
+            opacity: 0.5;
+            pointer-events: all;
+        }
+
+        .nav-arrow.visible:hover {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow.disabled {
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .arrow-left {
+            left: 3rem;
+        }
+
+        .arrow-right {
+            right: 3rem;
+        }
+
+        .nav-arrow::before,
+        .nav-arrow::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 30px;
+            background: #fff;
+            top: 50%;
+        }
+
+        .arrow-left::before {
+            right: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            transform-origin: bottom right;
+        }
+
+        .arrow-left::after {
+            right: 50%;
+            transform: translateY(-50%) rotate(-45deg);
+            transform-origin: top right;
+        }
+
+        .arrow-right::before {
+            left: 50%;
+            transform: translateY(-50%) rotate(-45deg);
+            transform-origin: bottom left;
+        }
+
+        .arrow-right::after {
+            left: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            transform-origin: top left;
+        }
+
+        /* Navigation Dots */
+        .nav-progress {
+            position: fixed;
+            right: 3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-progress.visible {
+            opacity: 1;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-dot::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .nav-dot:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.2);
+        }
+
+        .nav-dot.active {
+            background: #fff;
+            transform: scale(1.5);
+        }
+
+        /* Grain texture overlay */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='4' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            animation: grain 8s steps(10) infinite;
+        }
+
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section {
+                padding: 5rem 2rem;
+            }
+
+            .nav-progress {
+                right: 1.5rem;
+                gap: 1rem;
+            }
+
+            .nav-dot {
+                width: 6px;
+                height: 6px;
+            }
+
+            .arrow-down {
+                bottom: 2rem;
+            }
+
+            .nav-arrow {
+                width: 40px;
+                height: 40px;
+            }
+
+            .arrow-left {
+                left: 1rem;
+            }
+
+            .arrow-right {
+                right: 1rem;
+            }
+
+            .hero-title {
+                font-size: clamp(2.5rem, 10vw, 6rem);
+            }
+
+            .section-title {
+                font-size: clamp(2.5rem, 10vw, 5rem);
+            }
+
+            .section-buttons {
+                flex-direction: column;
+            }
+
+            .wave-container,
+            .aquarium-container {
+                width: 300px;
+            }
+
+            .animal-options {
+                grid-template-columns: 1fr;
+            }
+
+            .piano-key {
+                width: 30px;
+                height: 100px;
+            }
+
+            .piano-key.black {
+                width: 20px;
+                height: 60px;
+                margin-left: -10px;
+                margin-right: -10px;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .drum-kit {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .guitar-fret {
+                width: 40px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+
+    <!-- Hero Section -->
+    <div class="hero" id="hero">
+        <h1 class="hero-title">RELATORÍA<br>PARQUE EXPLORA</h1>
+        <p class="hero-subtitle">Camilla Rojas Sosa</p>
+        <p class="hero-info">Institución Educativa San Luis Gonzaga · Ciencias Naturales</p>
+        <div class="arrow-down arrow-down-animate" id="arrowDown"></div>
+    </div>
+
+    <!-- Horizontal Scroll Container -->
+    <div class="horizontal-container" id="horizontalContainer">
+        <!-- Introducción -->
+        <section class="section intro-section active" data-index="0">
+            <div class="section-inner">
+                <div class="section-number">01 · INTRODUCCIÓN</div>
+                <h2 class="section-title">INTRODUCCIÓN</h2>
+                <p class="section-tagline">Un viaje al conocimiento científico a través de experiencias interactivas</p>
+                
+                <div class="section-buttons">
+                    <button class="section-button" data-modal="introduccion">Ver información completa</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Desarrollo -->
+        <section class="section desarrollo-section" data-index="1">
+            <div class="section-inner">
+                <div class="section-number">02 · DESARROLLO</div>
+                <h2 class="section-title">DESARROLLO<br>DE ACTIVIDADES</h2>
+                <p class="section-tagline">Explorando ciencia y naturaleza con enfoque educativo y lúdico</p>
+            </div>
+        </section>
+
+        <!-- Física -->
+        <section class="section fisica-section" data-index="2">
+            <div class="section-inner">
+                <div class="section-number">03 · FÍSICA</div>
+                <h2 class="section-title">SALA ABIERTA<br>FÍSICA</h2>
+                <p class="section-tagline">25 experiencias interactivas de gran formato al aire libre</p>
+                
+                <div class="section-buttons">
+                    <button class="section-button" data-modal="fisica">Ver información completa</button>
+                    <button class="section-button" data-game="fisica">Jugar: Crear Ondas</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecosistemas -->
+        <section class="section ecosistemas-section" data-index="3">
+            <div class="section-inner">
+                <div class="section-number">04 · ECOSISTEMAS</div>
+                <h2 class="section-title">ECOSISTEMAS<br>COLOMBIA</h2>
+                <p class="section-tagline">Jugando con la biodiversidad de nuestro territorio</p>
+                
+                <div class="section-buttons">
+                    <button class="section-button" data-modal="ecosistemas">Ver información completa</button>
+                    <button class="section-button" data-game="ecosistemas">Jugar: Adivina el Animal</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acuario -->
+        <section class="section acuario-section" data-index="4">
+            <div class="section-inner">
+                <div class="section-number">05 · ACUARIO</div>
+                <h2 class="section-title">ACUARIO</h2>
+                <p class="section-tagline">2000 peces de 250 especies en ecosistemas acuáticos recreados</p>
+                
+                <div class="section-buttons">
+                    <button class="section-button" data-modal="acuario">Ver información completa</button>
+                    <button class="section-button" data-game="acuario">Jugar: Observa Peces</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vivario -->
+        <section class="section vivario-section" data-index="5">
+            <div class="section-inner">
+                <div class="section-number">06 · VIVARIO</div>
+                <h2 class="section-title">VIVARIO</h2>
+                <p class="section-tagline">Refugio de anfibios, reptiles, insectos y arácnidos</p>
+                
+                <div class="section-buttons">
+                    <button class="section-button" data-modal="vivario">Ver información completa</button>
+                    <button class="section-button" data-game="vivario">Jugar: Conoce Animales</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Música -->
+        <section class="section musica-section" data-index="6">
+            <div class="section-inner">
+                <div class="section-number">07 · MÚSICA</div>
+                <h2 class="section-title">SALA<br>MÚSICA</h2>
+                <p class="section-tagline">Descubriendo nuestra musicalidad y conexión humana</p>
+                
+                <div class="section-buttons">
+                    <button class="section-button" data-modal="musica">Ver información completa</button>
+                    <button class="section-button" data-game="musica">Jugar: Instrumentos</button>
+                    <button class="section-button" data-game="piano">Jugar: Piano Virtual</button>
+                    <button class="section-button" data-game="bateria">Jugar: Batería</button>
+                    <button class="section-button" data-game="guitarra">Jugar: Guitarra</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Salida -->
+        <section class="section salida-section" data-index="7">
+            <div class="section-inner">
+                <div class="section-number">08 · SALIDA</div>
+                <h2 class="section-title">SALIDA</h2>
+                <p class="section-tagline">El final de una jornada inolvidable</p>
+            </div>
+        </section>
+
+        <!-- Análisis -->
+        <section class="section analisis-section" data-index="8">
+            <div class="section-inner">
+                <div class="section-number">09 · ANÁLISIS</div>
+                <h2 class="section-title">ANÁLISIS Y<br>REFLEXIÓN</h2>
+                <p class="section-tagline">Aprendizajes más allá del aula</p>
+                
+                <div class="section-buttons">
+                    <button class="section-button" data-modal="analisis">Ver información completa</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusión -->
+        <section class="section conclusion-section" data-index="9">
+            <div class="section-inner">
+                <div class="section-number">10 · CONCLUSIÓN</div>
+                <h2 class="section-title">CONCLUSIÓN</h2>
+                <p class="section-tagline">Ciencia, arte y convivencia unidos en una experiencia educativa</p>
+                
+                <div class="section-buttons">
+                    <button class="section-button" data-modal="conclusion">Ver información completa</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modales de información -->
+    <div id="introduccion-modal" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Introducción</h2>
+            <div class="modal-text">
+                <p>La salida pedagógica al Parque Explora tuvo como propósito acercarnos al conocimiento de la ciencia y la naturaleza a través de experiencias interactivas. Este espacio, reconocido por su enfoque educativo y lúdico, nos permitió aprender sobre física, biología, ecosistemas, música y sonido, integrando el juego con el aprendizaje.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="fisica-modal" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Sala abierta Física</h2>
+            <div class="modal-text">
+                <p>La visita inició en la sala abierta, donde participamos en actividades interactivas de gran formato relacionadas con la física. Se trata de un escenario al aire libre que ofrece 25 experiencias interactivas de gran formato: levantar un gran peso con ayuda de una palanca, experimentar el efecto Coriolis al girar con velocidad, escalar y pedalear para descubrir fenómenos físicos y vincularlos a nuestra cotidianidad.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="ecosistemas-modal" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Sala abierta Ecosistemas</h2>
+            <div class="modal-text">
+                <p>Después de eso, en esa misma zona pero más al fondo, nos llevaron a un lugar donde el suelo era un mapa gigante, al parecer de Antioquia o Medellín. Posteriormente, realizamos una dinámica grupal sobre los ecosistemas de Colombia. Primero nos dividieron en equipos y a cada grupo se le asignó un animal como representación. Luego nos entregaron unas raquetas de ping pong con imágenes de distintas especies.</p>
+                <p>La dinámica consistía en que la encargada nos mostraba la imagen de un ecosistema acompañada de una adivinanza; con base en esto, cada grupo debía escoger el animal correcto que habitaba en dicho ecosistema. Cuando varios equipos acertaban al mismo tiempo, el desempate se resolvía con piedra, papel o tijera.</p>
+                <p>El avance del juego se representaba en un tablero con una figura alargada que tenía un camino en forma de espiral o "S" ondulada, similar a la que observamos en la actividad. En este tablero, el animal que representaba a cada grupo iba subiendo paso a paso hasta llegar al final de la ruta, lo que generaba emoción y competencia entre los equipos.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="acuario-modal" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Acuario</h2>
+            <div class="modal-text">
+                <p>Luego nos dirigimos al acuario, donde recibimos indicaciones como no usar flash ni hacer ruido para no asustar a los peces. Allí observamos especies de agua dulce y salada, tanto cartilaginosas como óseas: pirañas negras y rojas, bagres, pirarucús, cachamas, mojarras, rayas, tortugas, anguilas, peces payaso, morenas, peces doctor, corales, anémonas, entre otros. El guía nos explicó características y curiosidades de cada especie, enriqueciendo nuestra experiencia.</p>
+                <p>Más de dos mil peces de unas 250 especies habitan el Acuario Explora, espacio de educación, conservación e investigación de la vida que recrea ríos, selvas amazónicas inundadas, arrecifes de coral y otros ecosistemas acuáticos.</p>
+                <p>Este escenario educativo de tres pisos alberga peces de agua dulce como arawanas, tucunarés, cachamas, bagres y pirarucús, los más grandes en los ríos de Suramérica. También nadan allí peces payaso, morenas, anémonas, medusas, erizos, estrellas de mar y otros organismos de agua salada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="vivario-modal" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Vivario</h2>
+            <div class="modal-text">
+                <p>Más adelante, visitamos el vivario, donde aprecian anfibios, reptiles, insectos y arácnidos como ranas, sapos, serpientes, ajolotes, gecos, arañas y cucarachas, mientras recibíamos información sobre su comportamiento y hábitat. El Vivario del Parque Explora es un refugio para anfibios y reptiles recuperados por las autoridades ambientales del país del comercio y la tenencia ilegal, y que no pueden regresar a su lugar de origen.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="musica-modal" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Sala Música</h2>
+            <div class="modal-text">
+                <p>La última parte del recorrido fue la sala de música y sonido, que ofrecía actividades interactivas como tocar batería, cantar karaoke, hacer coros y explorar la historia de la música a través de casetes y equipos antiguos. Es posible también explorar los materiales y las formas de los instrumentos musicales, las formas en que el sonido se transforma en música y lo que cuenta esta de los grupos humanos.</p>
+                <p>La sala Música es un escenario para descubrir la musicalidad propia, para conectarnos con nuestra humanidad, nuestro entorno y nuestra historia.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="analisis-modal" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Análisis y reflexión</h2>
+            <div class="modal-text">
+                <p>La salida fue enriquecedora porque combinó el aprendizaje científico con la diversión. El acuario fue la parte más llamativa por la variedad de especies y la ambientación visual que lo hacía más atractivo. Sin embargo, quedó la expectativa de visitar la exposición de dinosaurios, la cual era de gran interés, pero no alcanzamos a recorrer.</p>
+                <p>Más allá del conocimiento adquirido, lo más valioso fue la oportunidad de compartir la experiencia con los compañeros, fortaleciendo el sentido de grupo y haciendo que el aprendizaje fuera más significativo.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="conclusion-modal" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Conclusiones</h2>
+            <div class="modal-text">
+                <p>La visita al Parque Explora permitió:</p>
+                <p>- Aprender de manera práctica sobre la física, los ecosistemas, los animales y la música.</p>
+                <p>- Reconocer la biodiversidad colombiana y valorar la importancia de su conservación.</p>
+                <p>- Comprender cómo la ciencia y el arte pueden presentarse de forma interactiva para motivar el aprendizaje.</p>
+                <p>- Disfrutar de un espacio pedagógico que fomenta tanto el conocimiento como la convivencia entre estudiantes.</p>
+                <p>- Aunque no se logró recorrer todo el parque, la experiencia fue enriquecedora y dejó aprendizajes tanto académicos como personales.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minijuegos -->
+    <div id="fisica-game" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Crear Ondas</h2>
+            <div class="modal-text">
+                <p>Experimenta con las ondas físicas. Haz clic en diferentes puntos para crear ondas y observa cómo se propagan.</p>
+            </div>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="wave-game">
+                        <div class="wave-container">
+                            <canvas class="wave-canvas" width="400" height="200"></canvas>
+                        </div>
+                        <div class="wave-controls">
+                            <button class="game-button" id="clearWaves">Limpiar Ondas</button>
+                            <button class="game-button" id="addRipple">Agregar Onda</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ecosistemas-game" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Adivina el Animal</h2>
+            <div class="modal-text">
+                <p>Resuelve las adivinanzas sobre animales colombianos. ¡Cada nivel es más difícil!</p>
+            </div>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="ecosystem-game">
+                        <div class="level-info" id="levelInfo">Nivel 1 de 5</div>
+                        <div class="riddle-container" id="riddleText">
+                            Soy el rey de la selva, con melena y rugido potente, ¿quién soy?
+                        </div>
+                        <div class="animal-options">
+                            <div class="animal-option" data-animal="leon">León</div>
+                            <div class="animal-option" data-animal="condor">Cóndor</div>
+                            <div class="animal-option" data-animal="oso">Oso de Anteojos</div>
+                            <div class="animal-option" data-animal="delfin">Delfín Rosado</div>
+                        </div>
+                        <div class="game-feedback" id="ecosystemFeedback"></div>
+                        <button class="game-button" id="nextLevel" style="display: none;">Siguiente Nivel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="acuario-game" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Observa los Peces del Acuario</h2>
+            <div class="modal-text">
+                <p>Observa los diferentes peces nadando en el acuario virtual. ¡Agrega más peces para crear tu propio ecosistema!</p>
+            </div>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="aquarium-game">
+                        <div class="aquarium-container" id="aquarium">
+                            <!-- Los peces se agregarán dinámicamente -->
+                        </div>
+                        <p>Observa la diversidad de especies acuáticas</p>
+                        <button class="game-button" id="addFish">Agregar más peces</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="vivario-game" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Conoce los Animales del Vivario</h2>
+            <div class="modal-text">
+                <p>Explora los diferentes animales que habitan en el vivario. Haz clic en cada animal para conocer sus características.</p>
+            </div>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="vivarium-game">
+                        <div class="animal-display">
+                            <div class="animal-image" id="animalEmoji">🐸</div>
+                            <div class="animal-info">
+                                <h3 id="animalName">Rana Dorada</h3>
+                                <div class="animal-features" id="animalFeatures">
+                                    <p><strong>Hábitat:</strong> Bosques húmedos</p>
+                                    <p><strong>Alimentación:</strong> Insectos</p>
+                                    <p><strong>Característica:</strong> Piel venenosa de color dorado</p>
+                                </div>
+                                <button class="sound-button" id="playSound">🔊 Escuchar Sonido</button>
+                            </div>
+                        </div>
+                        <div class="animal-options">
+                            <div class="animal-option" data-animal="rana">Rana Dorada</div>
+                            <div class="animal-option" data-animal="sapo">Sapo Común</div>
+                            <div class="animal-option" data-animal="serpiente">Serpiente Coral</div>
+                            <div class="animal-option" data-animal="ajolote">Ajolote</div>
+                            <div class="animal-option" data-animal="boa">Boa Constrictor</div>
+                            <div class="animal-option" data-animal="gecko">Gecko Leopardo</div>
+                            <div class="animal-option" data-animal="tortuga">Tortuga Terrestre</div>
+                            <div class="animal-option" data-animal="iguana">Iguana Verde</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="musica-game" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Explora los Instrumentos Musicales</h2>
+            <div class="modal-text">
+                <p>Interactúa con diferentes instrumentos musicales. ¡Haz clic para escuchar sus sonidos!</p>
+            </div>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="music-game">
+                        <div class="instrument-explorer">
+                            <div class="instrument" data-sound="piano">🎹</div>
+                            <div class="instrument" data-sound="guitarra">🎸</div>
+                            <div class="instrument" data-sound="bateria">🥁</div>
+                            <div class="instrument" data-sound="trompeta">🎺</div>
+                            <div class="instrument" data-sound="violin">🎻</div>
+                            <div class="instrument" data-sound="flauta">🎵</div>
+                        </div>
+                        <div class="game-feedback" id="musicFeedback">Haz clic en un instrumento para escucharlo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="piano-game" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Piano Virtual</h2>
+            <div class="modal-text">
+                <p>Toca el piano virtual. Usa el mouse o las teclas del teclado (A, S, D, F, G, H, J) para tocar las notas.</p>
+            </div>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="piano-game">
+                        <div class="piano" id="piano">
+                            <div class="piano-key" data-note="C">C</div>
+                            <div class="piano-key black" data-note="C#">C#</div>
+                            <div class="piano-key" data-note="D">D</div>
+                            <div class="piano-key black" data-note="D#">D#</div>
+                            <div class="piano-key" data-note="E">E</div>
+                            <div class="piano-key" data-note="F">F</div>
+                            <div class="piano-key black" data-note="F#">F#</div>
+                            <div class="piano-key" data-note="G">G</div>
+                            <div class="piano-key black" data-note="G#">G#</div>
+                            <div class="piano-key" data-note="A">A</div>
+                            <div class="piano-key black" data-note="A#">A#</div>
+                            <div class="piano-key" data-note="B">B</div>
+                        </div>
+                        <div class="game-feedback" id="pianoFeedback">Presiona las teclas para tocar melodías</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nuevos juegos de Batería y Guitarra -->
+    <div id="bateria-game" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Batería Virtual</h2>
+            <div class="modal-text">
+                <p>Toca la batería virtual. Haz clic en los tambores o usa las teclas (1-6) para tocar diferentes sonidos.</p>
+            </div>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="drum-game">
+                        <div class="drum-kit">
+                            <div class="drum-pad" data-sound="kick" data-key="1">Bombo</div>
+                            <div class="drum-pad" data-sound="snare" data-key="2">Caja</div>
+                            <div class="drum-pad" data-sound="hihat" data-key="3">Hi-Hat</div>
+                            <div class="drum-pad" data-sound="tom1" data-key="4">Tom 1</div>
+                            <div class="drum-pad" data-sound="tom2" data-key="5">Tom 2</div>
+                            <div class="drum-pad" data-sound="crash" data-key="6">Crash</div>
+                        </div>
+                        <div class="game-feedback" id="drumFeedback">¡Toca la batería!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="guitarra-game" class="info-modal">
+        <div class="modal-content">
+            <div class="modal-close"></div>
+            <h2 class="modal-title">Guitarra Virtual</h2>
+            <div class="modal-text">
+                <p>Toca la guitarra virtual. Haz clic en los trastes para tocar diferentes acordes y notas.</p>
+            </div>
+            <div class="game-container">
+                <div class="game-area">
+                    <div class="guitar-game">
+                        <div class="guitar-fretboard">
+                            <div class="guitar-string">
+                                <div class="guitar-fret" data-note="E2">E</div>
+                                <div class="guitar-fret" data-note="F2">F</div>
+                                <div class="guitar-fret" data-note="F#2">F#</div>
+                                <div class="guitar-fret" data-note="G2">G</div>
+                            </div>
+                            <div class="guitar-string">
+                                <div class="guitar-fret" data-note="A2">A</div>
+                                <div class="guitar-fret" data-note="A#2">A#</div>
+                                <div class="guitar-fret" data-note="B2">B</div>
+                                <div class="guitar-fret" data-note="C3">C</div>
+                            </div>
+                            <div class="guitar-string">
+                                <div class="guitar-fret" data-note="D3">D</div>
+                                <div class="guitar-fret" data-note="D#3">D#</div>
+                                <div class="guitar-fret" data-note="E3">E</div>
+                                <div class="guitar-fret" data-note="F3">F</div>
+                            </div>
+                        </div>
+                        <div class="game-feedback" id="guitarFeedback">Haz clic en los trastes para tocar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <div class="nav-arrow arrow-left" id="arrowLeft"></div>
+    <div class="nav-arrow arrow-right" id="arrowRight"></div>
+
+    <!-- Navigation Dots -->
+    <nav class="nav-progress" id="navProgress">
+        <div class="nav-dot active" data-section="0"></div>
+        <div class="nav-dot" data-section="1"></div>
+        <div class="nav-dot" data-section="2"></div>
+        <div class="nav-dot" data-section="3"></div>
+        <div class="nav-dot" data-section="4"></div>
+        <div class="nav-dot" data-section="5"></div>
+        <div class="nav-dot" data-section="6"></div>
+        <div class="nav-dot" data-section="7"></div>
+        <div class="nav-dot" data-section="8"></div>
+        <div class="nav-dot" data-section="9"></div>
+    </nav>
+
+    <script>
+        // Elementos principales
+        const hero = document.getElementById('hero');
+        const arrowDown = document.getElementById('arrowDown');
+        const horizontalContainer = document.getElementById('horizontalContainer');
+        const sections = document.querySelectorAll('.section');
+        const navDots = document.querySelectorAll('.nav-dot');
+        const arrowLeft = document.getElementById('arrowLeft');
+        const arrowRight = document.getElementById('arrowRight');
+        const navProgress = document.getElementById('navProgress');
+        const modals = document.querySelectorAll('.info-modal');
+        const closeButtons = document.querySelectorAll('.modal-close');
+        const sectionButtons = document.querySelectorAll('.section-button');
+
+        let currentSection = 0;
+        let heroVisible = true;
+        let isAnimating = false;
+
+        // Arrow down click - hide hero
+        arrowDown.addEventListener('click', hideHero);
+
+        function hideHero() {
+            if (!heroVisible || isAnimating) return;
+            isAnimating = true;
+            heroVisible = false;
+            hero.classList.add('hidden');
+            navProgress.classList.add('visible');
+            arrowLeft.classList.add('visible');
+            arrowRight.classList.add('visible');
+            arrowLeft.classList.add('disabled');
+            
+            setTimeout(() => {
+                isAnimating = false;
+            }, 800);
+        }
+
+        // Navigate to section
+        function navigateToSection(index) {
+            if (isAnimating || index < 0 || index >= sections.length) return;
+            
+            isAnimating = true;
+            currentSection = index;
+            
+            // Update transform
+            horizontalContainer.style.transform = `translateX(-${currentSection * 100}vw)`;
+            
+            // Update active states
+            sections.forEach((section, i) => {
+                section.classList.toggle('active', i === currentSection);
+            });
+            
+            navDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSection);
+            });
+            
+            // Update arrows
+            arrowLeft.classList.toggle('disabled', currentSection === 0);
+            arrowRight.classList.toggle('disabled', currentSection === sections.length - 1);
+            
+            setTimeout(() => {
+                isAnimating = false;
+            }, 800);
+        }
+
+        // Arrow navigation
+        arrowLeft.addEventListener('click', () => {
+            if (currentSection > 0) {
+                navigateToSection(currentSection - 1);
+            }
+        });
+
+        arrowRight.addEventListener('click', () => {
+            if (currentSection < sections.length - 1) {
+                navigateToSection(currentSection + 1);
+            }
+        });
+
+        // Dot navigation
+        navDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const sectionIndex = parseInt(dot.dataset.section);
+                if (!heroVisible) {
+                    navigateToSection(sectionIndex);
+                }
+            });
+        });
+
+        // Modal functionality
+        sectionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const modalType = button.dataset.modal;
+                const gameType = button.dataset.game;
+                
+                if (modalType) {
+                    const modal = document.getElementById(`${modalType}-modal`);
+                    if (modal) {
+                        modal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                }
+                
+                if (gameType) {
+                    const game = document.getElementById(`${gameType}-game`);
+                    if (game) {
+                        game.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                        
+                        // Inicializar juego específico
+                        if (gameType === 'fisica') initWaveGame();
+                        if (gameType === 'ecosistemas') initEcosystemGame();
+                        if (gameType === 'acuario') initAquariumGame();
+                        if (gameType === 'vivario') initVivariumGame();
+                        if (gameType === 'musica') initMusicGame();
+                        if (gameType === 'piano') initPianoGame();
+                        if (gameType === 'bateria') initDrumGame();
+                        if (gameType === 'guitarra') initGuitarGame();
+                    }
+                }
+            });
+        });
+
+        // Close modals
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                modals.forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modals.forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ========== MINIJUEGOS MEJORADOS ==========
+
+        // 1. JUEGO DE ONDAS (FÍSICA)
+        function initWaveGame() {
+            const canvas = document.querySelector('.wave-canvas');
+            const ctx = canvas.getContext('2d');
+            const clearBtn = document.getElementById('clearWaves');
+            const addRippleBtn = document.getElementById('addRipple');
+            
+            let ripples = [];
+            
+            // Dibujar ondas
+            function drawWaves() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Fondo
+                ctx.fillStyle = 'rgba(0, 10, 30, 0.8)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Dibujar ondas
+                ripples.forEach((ripple, index) => {
+                    ctx.beginPath();
+                    ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(100, 150, 255, ${1 - ripple.radius / 150})`;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    // Actualizar radio
+                    ripple.radius += 2;
+                    
+                    // Eliminar ondas muy grandes
+                    if (ripple.radius > 150) {
+                        ripples.splice(index, 1);
+                    }
+                });
+                
+                requestAnimationFrame(drawWaves);
+            }
+            
+            // Agregar nueva onda
+            function addRipple(x, y) {
+                ripples.push({
+                    x: x || Math.random() * canvas.width,
+                    y: y || Math.random() * canvas.height,
+                    radius: 10
+                });
+            }
+            
+            // Eventos
+            canvas.addEventListener('click', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                addRipple(x, y);
+            });
+            
+            addRippleBtn.addEventListener('click', () => {
+                addRipple();
+            });
+            
+            clearBtn.addEventListener('click', () => {
+                ripples = [];
+            });
+            
+            // Iniciar animación
+            drawWaves();
+            
+            // Agregar ondas iniciales
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => addRipple(), i * 500);
+            }
+        }
+
+        // 2. JUEGO DE ECOSISTEMAS (ADIVINANZAS POR NIVELES)
+        function initEcosystemGame() {
+            const riddles = [
+                {
+                    riddle: "Soy el rey de la selva, con melena y rugido potente, ¿quién soy?",
+                    options: ["León", "Cóndor", "Oso de Anteojos", "Delfín Rosado"],
+                    correct: "León"
+                },
+                {
+                    riddle: "Vivo en los Andes y soy el ave voladora más grande del mundo, ¿quién soy?",
+                    options: ["Águila", "Cóndor", "Colibrí", "Pavo Real"],
+                    correct: "Cóndor"
+                },
+                {
+                    riddle: "Tengo anteojos negros alrededor de mis ojos y habito en los bosques de niebla, ¿quién soy?",
+                    options: ["Puma", "Oso de Anteojos", "Mono Aullador", "Jaguar"],
+                    correct: "Oso de Anteojos"
+                },
+                {
+                    riddle: "Nado en los ríos del Amazonas y soy de color rosado, ¿quién soy?",
+                    options: ["Tiburón", "Delfín Rosado", "Manatí", "Piraña"],
+                    correct: "Delfín Rosado"
+                },
+                {
+                    riddle: "Soy el felino más grande de América y tengo manchas en mi piel, ¿quién soy?",
+                    options: ["Leopardo", "Tigre", "Jaguar", "Puma"],
+                    correct: "Jaguar"
+                }
+            ];
+            
+            let currentLevel = 0;
+            const riddleText = document.getElementById('riddleText');
+            const levelInfo = document.getElementById('levelInfo');
+            const animalOptions = document.querySelectorAll('.animal-option');
+            const ecosystemFeedback = document.getElementById('ecosystemFeedback');
+            const nextLevelBtn = document.getElementById('nextLevel');
+            
+            function loadLevel() {
+                const currentRiddle = riddles[currentLevel];
+                riddleText.textContent = currentRiddle.riddle;
+                levelInfo.textContent = `Nivel ${currentLevel + 1} de ${riddles.length}`;
+                
+                animalOptions.forEach((option, index) => {
+                    option.textContent = currentRiddle.options[index];
+                    option.dataset.animal = currentRiddle.options[index];
+                    option.classList.remove('selected');
+                });
+                
+                ecosystemFeedback.textContent = '';
+                nextLevelBtn.style.display = 'none';
+            }
+            
+            animalOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    animalOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    
+                    const selectedAnimal = option.dataset.animal;
+                    const correctAnimal = riddles[currentLevel].correct;
+                    
+                    if (selectedAnimal === correctAnimal) {
+                        ecosystemFeedback.textContent = '¡Correcto! 🎉';
+                        ecosystemFeedback.style.color = '#33ff33';
+                        nextLevelBtn.style.display = 'block';
+                        
+                        if (currentLevel === riddles.length - 1) {
+                            nextLevelBtn.textContent = '¡Completado! Jugar de nuevo';
+                        }
+                    } else {
+                        ecosystemFeedback.textContent = 'Intenta de nuevo';
+                        ecosystemFeedback.style.color = '#ff4444';
+                    }
+                });
+            });
+            
+            nextLevelBtn.addEventListener('click', () => {
+                if (currentLevel < riddles.length - 1) {
+                    currentLevel++;
+                    loadLevel();
+                } else {
+                    currentLevel = 0;
+                    loadLevel();
+                }
+            });
+            
+            // Cargar primer nivel
+            loadLevel();
+        }
+
+        // 3. JUEGO DE ACUARIO (PECES COMO STICKERS)
+        function initAquariumGame() {
+            const aquarium = document.getElementById('aquarium');
+            const addFishBtn = document.getElementById('addFish');
+            
+            const fishStickers = ['🐠', '🐟', '🐡', '🦈', '🐋', '🐬', '🦑', '🐙', '🦐', '🦀'];
+            
+            function addFish() {
+                const fish = document.createElement('div');
+                fish.className = 'fish-sticker';
+                fish.textContent = fishStickers[Math.floor(Math.random() * fishStickers.length)];
+                
+                // Posición y animación aleatoria
+                const top = Math.random() * 180;
+                const delay = Math.random() * 5;
+                const duration = 8 + Math.random() * 4;
+                
+                fish.style.top = `${top}px`;
+                fish.style.animationDelay = `${delay}s`;
+                fish.style.animationDuration = `${duration}s`;
+                
+                aquarium.appendChild(fish);
+            }
+            
+            addFishBtn.addEventListener('click', addFish);
+            
+            // Agregar peces iniciales
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => addFish(), i * 500);
+            }
+        }
+
+        // 4. JUEGO DE VIVARIO MEJORADO (CON MÁS ANIMALES Y SONIDOS)
+        function initVivariumGame() {
+            const animals = {
+                rana: {
+                    emoji: '🐸',
+                    name: 'Rana Dorada',
+                    features: {
+                        habitat: 'Bosques húmedos tropicales',
+                        alimentacion: 'Insectos y pequeños invertebrados',
+                        caracteristica: 'Piel venenosa de color dorado brillante',
+                        curiosidad: 'Es uno de los animales más venenosos del mundo'
+                    }
+                },
+                sapo: {
+                    emoji: '🐸',
+                    name: 'Sapo Común',
+                    features: {
+                        habitat: 'Diversos hábitats incluidos jardines',
+                        alimentacion: 'Insectos, gusanos y pequeños invertebrados',
+                        caracteristica: 'Piel verrugosa y glándulas parotoides',
+                        curiosidad: 'Puede vivir hasta 10 años en estado silvestre'
+                    }
+                },
+                serpiente: {
+                    emoji: '🐍',
+                    name: 'Serpiente Coral',
+                    features: {
+                        habitat: 'Selvas tropicales y zonas boscosas',
+                        alimentacion: 'Otras serpientes, lagartijas y pequeños mamíferos',
+                        caracteristica: 'Patrones de colores rojo, amarillo y negro',
+                        curiosidad: 'Su veneno es neurotóxico y muy potente'
+                    }
+                },
+                ajolote: {
+                    emoji: '🦎',
+                    name: 'Ajolote Mexicano',
+                    features: {
+                        habitat: 'Lagos y canales de Xochimilco, México',
+                        alimentacion: 'Pequeños peces, crustáceos y larvas',
+                        caracteristica: 'Capacidad de regenerar extremidades y órganos',
+                        curiosidad: 'Permanece en estado larvario toda su vida'
+                    }
+                },
+                boa: {
+                    emoji: '🐍',
+                    name: 'Boa Constrictor',
+                    features: {
+                        habitat: 'Selvas tropicales de América',
+                        alimentacion: 'Pequeños mamíferos y aves',
+                        caracteristica: 'Método de caza por constricción',
+                        curiosidad: 'Puede medir hasta 4 metros de longitud'
+                    }
+                },
+                gecko: {
+                    emoji: '🦎',
+                    name: 'Gecko Leopardo',
+                    features: {
+                        habitat: 'Zonas áridas y desérticas',
+                        alimentacion: 'Insectos y pequeños invertebrados',
+                        caracteristica: 'Pueden caminar sobre superficies verticales',
+                        curiosidad: 'Tienen vocalizaciones para comunicarse'
+                    }
+                },
+                tortuga: {
+                    emoji: '🐢',
+                    name: 'Tortuga Terrestre',
+                    features: {
+                        habitat: 'Bosques y zonas semiáridas',
+                        alimentacion: 'Plantas, frutas y vegetales',
+                        caracteristica: 'Caparazón protector y longevidad extrema',
+                        curiosidad: 'Pueden vivir más de 100 años'
+                    }
+                },
+                iguana: {
+                    emoji: '🦎',
+                    name: 'Iguana Verde',
+                    features: {
+                        habitat: 'Selvas tropicales de América',
+                        alimentacion: 'Hojas, frutas y flores',
+                        caracteristica: 'Excelentes trepadoras y nadadoras',
+                        curiosidad: 'Pueden caer desde 15 metros sin lastimarse'
+                    }
+                }
+            };
+            
+            const animalOptions = document.querySelectorAll('.animal-option');
+            const animalEmoji = document.getElementById('animalEmoji');
+            const animalName = document.getElementById('animalName');
+            const animalFeatures = document.getElementById('animalFeatures');
+            const playSoundBtn = document.getElementById('playSound');
+            
+            // Sonidos de animales (usando Web Audio API)
+            function playAnimalSound(animalType) {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Diferentes sonidos para diferentes animales
+                switch(animalType) {
+                    case 'rana':
+                    case 'sapo':
+                        oscillator.type = 'sine';
+                        oscillator.frequency.value = 200;
+                        break;
+                    case 'serpiente':
+                    case 'boa':
+                        oscillator.type = 'sawtooth';
+                        oscillator.frequency.value = 80;
+                        break;
+                    case 'ajolote':
+                    case 'gecko':
+                        oscillator.type = 'triangle';
+                        oscillator.frequency.value = 300;
+                        break;
+                    case 'tortuga':
+                        oscillator.type = 'sine';
+                        oscillator.frequency.value = 150;
+                        break;
+                    case 'iguana':
+                        oscillator.type = 'square';
+                        oscillator.frequency.value = 250;
+                        break;
+                    default:
+                        oscillator.type = 'sine';
+                        oscillator.frequency.value = 220;
+                }
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 1);
+            }
+            
+            function showAnimal(animalType) {
+                const animal = animals[animalType];
+                animalEmoji.textContent = animal.emoji;
+                animalName.textContent = animal.name;
+                
+                animalFeatures.innerHTML = `
+                    <p><strong>Hábitat:</strong> ${animal.features.habitat}</p>
+                    <p><strong>Alimentación:</strong> ${animal.features.alimentacion}</p>
+                    <p><strong>Característica:</strong> ${animal.features.caracteristica}</p>
+                    <p><strong>Curiosidad:</strong> ${animal.features.curiosidad}</p>
+                `;
+            }
+            
+            animalOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    animalOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    showAnimal(option.dataset.animal);
+                });
+            });
+            
+            playSoundBtn.addEventListener('click', () => {
+                const selectedOption = document.querySelector('.animal-option.selected');
+                if (selectedOption) {
+                    playAnimalSound(selectedOption.dataset.animal);
+                }
+            });
+            
+            // Mostrar primer animal por defecto
+            showAnimal('rana');
+            animalOptions[0].classList.add('selected');
+        }
+
+        // 5. JUEGO DE MÚSICA MEJORADO (CON SONIDOS REALES)
+        function initMusicGame() {
+            const instruments = document.querySelectorAll('.instrument');
+            const musicFeedback = document.getElementById('musicFeedback');
+            
+            function playInstrumentSound(instrumentType) {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Diferentes tipos de onda para diferentes instrumentos
+                switch(instrumentType) {
+                    case 'piano':
+                        oscillator.type = 'sine';
+                        oscillator.frequency.value = 523.25; // Do
+                        break;
+                    case 'guitarra':
+                        oscillator.type = 'sawtooth';
+                        oscillator.frequency.value = 392.00; // Sol
+                        break;
+                    case 'bateria':
+                        // Simular sonido de batería con ruido
+                        const noise = audioContext.createBufferSource();
+                        const buffer = audioContext.createBuffer(1, audioContext.sampleRate * 0.1, audioContext.sampleRate);
+                        const data = buffer.getChannelData(0);
+                        for (let i = 0; i < buffer.length; i++) {
+                            data[i] = Math.random() * 2 - 1;
+                        }
+                        noise.buffer = buffer;
+                        noise.connect(audioContext.destination);
+                        noise.start();
+                        setTimeout(() => noise.stop(), 100);
+                        return;
+                    case 'trompeta':
+                        oscillator.type = 'square';
+                        oscillator.frequency.value = 440.00; // La
+                        break;
+                    case 'violin':
+                        oscillator.type = 'sine';
+                        oscillator.frequency.value = 659.25; // Mi
+                        break;
+                    case 'flauta':
+                        oscillator.type = 'sine';
+                        oscillator.frequency.value = 1046.50; // Do agudo
+                        break;
+                }
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 1);
+            }
+            
+            instruments.forEach(instrument => {
+                instrument.addEventListener('click', () => {
+                    const soundType = instrument.dataset.sound;
+                    playInstrumentSound(soundType);
+                    
+                    musicFeedback.textContent = `¡Tocando ${soundType.toUpperCase()}!`;
+                    musicFeedback.style.color = '#cc00ff';
+                    
+                    // Efecto visual
+                    instrument.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        instrument.style.transform = 'scale(1)';
+                    }, 300);
+                });
+            });
+        }
+
+        // 6. JUEGO DE PIANO VIRTUAL
+        function initPianoGame() {
+            const pianoKeys = document.querySelectorAll('.piano-key');
+            const pianoFeedback = document.getElementById('pianoFeedback');
+            
+            // Frecuencias de las notas (en Hz)
+            const noteFrequencies = {
+                'C': 261.63,
+                'C#': 277.18,
+                'D': 293.66,
+                'D#': 311.13,
+                'E': 329.63,
+                'F': 349.23,
+                'F#': 369.99,
+                'G': 392.00,
+                'G#': 415.30,
+                'A': 440.00,
+                'A#': 466.16,
+                'B': 493.88
+            };
+            
+            // Mapeo de teclas del teclado a notas
+            const keyMap = {
+                'a': 'C',
+                'w': 'C#',
+                's': 'D',
+                'e': 'D#',
+                'd': 'E',
+                'f': 'F',
+                't': 'F#',
+                'g': 'G',
+                'y': 'G#',
+                'h': 'A',
+                'u': 'A#',
+                'j': 'B'
+            };
+            
+            function playNote(note) {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.value = noteFrequencies[note];
+                
+                // Configurar envolvente de volumen
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 1);
+                
+                // Mostrar feedback
+                pianoFeedback.textContent = `Tocando: ${note}`;
+                pianoFeedback.style.color = '#ffcc00';
+            }
+            
+            // Eventos para teclas del piano
+            pianoKeys.forEach(key => {
+                key.addEventListener('mousedown', () => {
+                    const note = key.dataset.note;
+                    key.classList.add('active');
+                    playNote(note);
+                });
+                
+                key.addEventListener('mouseup', () => {
+                    key.classList.remove('active');
+                });
+                
+                key.addEventListener('mouseleave', () => {
+                    key.classList.remove('active');
+                });
+            });
+            
+            // Eventos para teclado
+            document.addEventListener('keydown', (e) => {
+                const note = keyMap[e.key];
+                if (note) {
+                    const key = document.querySelector(`.piano-key[data-note="${note}"]`);
+                    if (key && !key.classList.contains('active')) {
+                        key.classList.add('active');
+                        playNote(note);
+                    }
+                }
+            });
+            
+            document.addEventListener('keyup', (e) => {
+                const note = keyMap[e.key];
+                if (note) {
+                    const key = document.querySelector(`.piano-key[data-note="${note}"]`);
+                    if (key) {
+                        key.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        // 7. NUEVO JUEGO DE BATERÍA
+        function initDrumGame() {
+            const drumPads = document.querySelectorAll('.drum-pad');
+            const drumFeedback = document.getElementById('drumFeedback');
+            
+            // Sonidos de batería
+            function playDrumSound(soundType) {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                switch(soundType) {
+                    case 'kick':
+                        // Bombo - frecuencia baja
+                        const kickOsc = audioContext.createOscillator();
+                        const kickGain = audioContext.createGain();
+                        kickOsc.connect(kickGain);
+                        kickGain.connect(audioContext.destination);
+                        kickOsc.frequency.value = 100;
+                        kickGain.gain.setValueAtTime(1, audioContext.currentTime);
+                        kickGain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                        kickOsc.start(audioContext.currentTime);
+                        kickOsc.stop(audioContext.currentTime + 0.5);
+                        break;
+                        
+                    case 'snare':
+                        // Caja - ruido blanco
+                        const bufferSize = audioContext.sampleRate * 0.1;
+                        const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+                        const data = buffer.getChannelData(0);
+                        for (let i = 0; i < bufferSize; i++) {
+                            data[i] = Math.random() * 2 - 1;
+                        }
+                        const noise = audioContext.createBufferSource();
+                        noise.buffer = buffer;
+                        const noiseFilter = audioContext.createBiquadFilter();
+                        noiseFilter.type = 'highpass';
+                        noiseFilter.frequency.value = 1000;
+                        noise.connect(noiseFilter);
+                        noiseFilter.connect(audioContext.destination);
+                        noise.start();
+                        break;
+                        
+                    case 'hihat':
+                        // Hi-Hat - frecuencia alta corta
+                        const hihatOsc = audioContext.createOscillator();
+                        const hihatGain = audioContext.createGain();
+                        hihatOsc.connect(hihatGain);
+                        hihatGain.connect(audioContext.destination);
+                        hihatOsc.frequency.value = 800;
+                        hihatGain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        hihatGain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                        hihatOsc.start(audioContext.currentTime);
+                        hihatOsc.stop(audioContext.currentTime + 0.1);
+                        break;
+                        
+                    default:
+                        // Toms y crash
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        osc.frequency.value = soundType === 'tom1' ? 200 : soundType === 'tom2' ? 150 : 400;
+                        gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.8);
+                        osc.start(audioContext.currentTime);
+                        osc.stop(audioContext.currentTime + 0.8);
+                }
+            }
+            
+            drumPads.forEach(pad => {
+                pad.addEventListener('mousedown', () => {
+                    const soundType = pad.dataset.sound;
+                    pad.classList.add('active');
+                    playDrumSound(soundType);
+                    drumFeedback.textContent = `¡${pad.textContent}!`;
+                    
+                    setTimeout(() => {
+                        pad.classList.remove('active');
+                    }, 100);
+                });
+            });
+            
+            // Controles de teclado para la batería
+            document.addEventListener('keydown', (e) => {
+                const key = e.key;
+                const pad = document.querySelector(`.drum-pad[data-key="${key}"]`);
+                if (pad) {
+                    pad.classList.add('active');
+                    playDrumSound(pad.dataset.sound);
+                    drumFeedback.textContent = `¡${pad.textContent}!`;
+                }
+            });
+            
+            document.addEventListener('keyup', (e) => {
+                const key = e.key;
+                const pad = document.querySelector(`.drum-pad[data-key="${key}"]`);
+                if (pad) {
+                    pad.classList.remove('active');
+                }
+            });
+        }
+
+        // 8. NUEVO JUEGO DE GUITARRA
+        function initGuitarGame() {
+            const guitarFrets = document.querySelectorAll('.guitar-fret');
+            const guitarFeedback = document.getElementById('guitarFeedback');
+            
+            // Frecuencias para notas de guitarra
+            const guitarFrequencies = {
+                'E2': 82.41, 'F2': 87.31, 'F#2': 92.50, 'G2': 98.00,
+                'A2': 110.00, 'A#2': 116.54, 'B2': 123.47, 'C3': 130.81,
+                'D3': 146.83, 'D#3': 155.56, 'E3': 164.81, 'F3': 174.61
+            };
+            
+            function playGuitarNote(note) {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sawtooth'; // Sonido similar a guitarra
+                oscillator.frequency.value = guitarFrequencies[note];
+                
+                // Envolvente más larga para sonido de guitarra
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 2);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 2);
+                
+                guitarFeedback.textContent = `Nota: ${note}`;
+                guitarFeedback.style.color = '#ff4444';
+            }
+            
+            guitarFrets.forEach(fret => {
+                fret.addEventListener('mousedown', () => {
+                    const note = fret.dataset.note;
+                    fret.classList.add('active');
+                    playGuitarNote(note);
+                });
+                
+                fret.addEventListener('mouseup', () => {
+                    fret.classList.remove('active');
+                });
+                
+                fret.addEventListener('mouseleave', () => {
+                    fret.classList.remove('active');
+                });
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (heroVisible) {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    hideHero();
+                }
+            } else {
+                if (e.key === 'ArrowRight' && currentSection < sections.length - 1) {
+                    e.preventDefault();
+                    navigateToSection(currentSection + 1);
+                } else if (e.key === 'ArrowLeft' && currentSection > 0) {
+                    e.preventDefault();
+                    navigateToSection(currentSection - 1);
+                }
+            }
+        });
+
+        // Mouse wheel navigation
+        let wheelTimeout;
+        document.addEventListener('wheel', (e) => {
+            if (isAnimating) return;
+            
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(() => {
+                if (heroVisible) {
+                    if (e.deltaY > 0) {
+                        hideHero();
+                    }
+                } else {
+                    if (e.deltaX > 0 || e.deltaY > 0) {
+                        if (currentSection < sections.length - 1) {
+                            navigateToSection(currentSection + 1);
+                        }
+                    } else if (e.deltaX < 0 || e.deltaY < 0) {
+                        if (currentSection > 0) {
+                            navigateToSection(currentSection - 1);
+                        }
+                    }
+                }
+            }, 50);
+        }, { passive: true });
+
+        // Touch support
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            if (isAnimating) return;
+            
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const diffX = touchStartX - touchEndX;
+            const diffY = touchStartY - touchEndY;
+
+            if (heroVisible) {
+                if (diffY > 50) {
+                    hideHero();
+                }
+            } else {
+                if (Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX > 50 && currentSection < sections.length - 1) {
+                        navigateToSection(currentSection + 1);
+                    } else if (diffX < -50 && currentSection > 0) {
+                        navigateToSection(currentSection - 1);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
